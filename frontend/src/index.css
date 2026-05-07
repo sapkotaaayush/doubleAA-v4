@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================= */
+/*  Design tokens                                                 */
+/* ============================================================= */
+
+@layer base {
+  :root {
+    /* Warm cream editorial — primary workspace */
+    --background: 46 55% 95%;        /* #faf7f0 */
+    --foreground: 30 24% 9%;         /* near-black ink */
+    --card: 0 0% 100%;
+    --card-foreground: 30 24% 9%;
+    --muted: 42 35% 90%;
+    --muted-foreground: 32 10% 44%;
+    --border: 40 25% 84%;
+    --input: 40 25% 84%;
+    --ring: 30 30% 40%;
+
+    --primary: 30 24% 9%;            /* ink — buttons */
+    --primary-foreground: 46 55% 95%;
+    --secondary: 42 35% 90%;
+    --secondary-foreground: 30 24% 9%;
+    --accent: 30 30% 40%;            /* warm brown highlight */
+    --accent-foreground: 46 55% 95%;
+    --destructive: 5 60% 38%;
+    --destructive-foreground: 46 55% 95%;
+
+    --band-excellent: 140 28% 33%;
+    --band-good: 138 20% 37%;
+    --band-average: 30 58% 42%;
+    --band-weak: 5 55% 38%;
+
+    --radius: 0.375rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+  html, body, #root {
+    @apply min-h-screen bg-background text-foreground;
+  }
+  body {
+    font-family: theme('fontFamily.sans');
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* ============================================================= */
+/*  Small utilities                                               */
+/* ============================================================= */
+
+@layer components {
+  /* Monospace uppercase label — used for section headers */
+  .label-caps {
+    @apply font-mono text-[0.68rem] uppercase tracking-[0.2em] text-muted-foreground;
+  }
+
+  /* Glass panel used on the login page and analyzing modal */
+  .glass {
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.08) 0%,
+      rgba(255, 255, 255, 0.02) 100%
+    );
+    backdrop-filter: blur(16px) saturate(120%);
+    -webkit-backdrop-filter: blur(16px) saturate(120%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-top-color: rgba(255, 255, 255, 0.2);
+    border-left-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* Firefox doesn't support backdrop-filter in some configs — harmless fallback. */
+@supports not (backdrop-filter: blur(16px)) {
+  .glass {
+    background: rgba(20, 15, 10, 0.9);
+  }
+}
